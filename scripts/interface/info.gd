@@ -1,9 +1,6 @@
 # script for handling info page opening and functionalities
 extends Control
 
-# closed position
-@export var open_position:float = 100
-
 # service card
 @export var service_card:PackedScene
 
@@ -19,6 +16,9 @@ extends Control
 # buttons
 @export var back_button:Button
 
+# direction button
+@export var direction_button:Button
+
 # labels
 @export var title: AutoSizeLabel
 @export var subtitle: AutoSizeLabel
@@ -30,6 +30,11 @@ extends Control
 # setup events
 func _ready() -> void:
 	if back_button: back_button.pressed.connect(Callable(self,"toggle_info_vis").bind(false))
+	if direction_button:
+		direction_button.pressed.connect(func(): 
+			%direction.toggle(true, title.text)
+			%tab_bar.switch_tab("map")
+			toggle_info_vis(false))
 	get_tree().node_added.connect(_on_added)
 
 # fillout info page
@@ -84,25 +89,32 @@ func toggle_info_vis(mode:bool):
 	if mode != null:
 		if mode == true:
 			tween = create_tween()
-			tween.tween_property(self, "position", Vector2(0,open_position), 0.2).set_trans(Tween.TRANS_EXPO)
+			tween.tween_property(self, "position", Vector2(0,0), 0.2).set_trans(Tween.TRANS_EXPO)
+			visible = true
 		else:
 			tween = create_tween()
 			tween.tween_property(self, "position", Vector2(0,get_viewport().get_visible_rect().size.y), 0.2).set_trans(Tween.TRANS_EXPO)
 		tween.play()
+		await tween.finished
+		if mode == false: visible = false
 	else:
 		if position.y == 0:
 			tween = create_tween()
 			tween.tween_property(self, "position", Vector2(0,get_viewport().get_visible_rect().size.y), 0.2).set_trans(Tween.TRANS_EXPO)
+			tween.play()
+			await tween.finished
+			visible = false
 		else:
 			tween = create_tween()
-			tween.tween_property(self, "position", Vector2(0,open_position), 0.2).set_trans(Tween.TRANS_EXPO)
-		tween.play()
+			tween.tween_property(self, "position", Vector2(0,0), 0.2).set_trans(Tween.TRANS_EXPO)
+			tween.play()
+			visible = true
 
 func open_info(name:String):
-	print("opening")
+	if %direction.visible:
+		%direction.close()
 	
 	if fill_info(name):
-		print("filled info")
 		toggle_info_vis(true)
 
 

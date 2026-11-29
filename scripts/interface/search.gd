@@ -4,7 +4,6 @@ extends Panel
 @export var card:PackedScene
 @export var card_container:Control
 @export var back:Button
-@export var open_position:int
 
 var line
 
@@ -50,22 +49,32 @@ func update_search(text: String) -> void:
 # toogle the search page
 var tween
 func toggle(mode:bool):
+	if %direction.visible:
+		%direction.close()
+	
 	if tween:
 			tween.kill()
 	
 	if mode != null:
 		if mode == true:
 			tween = create_tween()
-			tween.tween_property(self, "position", Vector2(0,open_position), 0.2).set_trans(Tween.TRANS_EXPO)
+			tween.tween_property(self, "position", Vector2(0,0), 0.2).set_trans(Tween.TRANS_EXPO)
+			visible = true
 		else:
 			tween = create_tween()
 			tween.tween_property(self, "position", Vector2(0,get_viewport().get_visible_rect().size.y), 0.2).set_trans(Tween.TRANS_EXPO)
 		tween.play()
+		await tween.finished
+		if mode == false: visible = false
 	else:
 		if position.y == 0:
 			tween = create_tween()
 			tween.tween_property(self, "position", Vector2(0,get_viewport().get_visible_rect().size.y), 0.2).set_trans(Tween.TRANS_EXPO)
+			tween.play()
+			await tween.finished
+			visible = false
 		else:
 			tween = create_tween()
-			tween.tween_property(self, "position", Vector2(0,open_position), 0.2).set_trans(Tween.TRANS_EXPO)
-		tween.play()
+			tween.tween_property(self, "position", Vector2(0,0), 0.2).set_trans(Tween.TRANS_EXPO)
+			tween.play()
+			visible = true

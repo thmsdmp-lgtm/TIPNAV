@@ -25,6 +25,13 @@ func get_data(name:String):
 		if place.name == name:
 			return place
 
+# search and return a mesh with
+# the same name of the place
+func get_mesh(name:String):
+	for mesh in get_tree().get_nodes_in_group("Mesh"):
+		if mesh is MeshInstance3D and mesh.name.to_lower() == name.to_lower():
+			return mesh
+
 # returns every place whose name contains the query (case-insensitive)
 func search(query: String) -> Array:
 	var q := query.strip_edges().to_lower()

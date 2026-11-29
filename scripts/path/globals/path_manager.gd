@@ -33,8 +33,6 @@ func set_path(target: Vector3) -> void:
 	_target = target
 	_has_target = true
 	_last_state = []
-	print("set_path: target=", target, " current_node=", current_node,
-			" material=", path_material)
 
 # hide the path
 func remove_path() -> void:
@@ -125,7 +123,6 @@ func _update_path() -> void:
 	_last_state = state
 	
 	var route := NavigationServer3D.map_get_path(map, from, _target, true)
-	print("route points: ", route.size(), " ", route)
 	_draw_ribbon(im, _remove_duplicates(_round_corners(route)))
 
 func _draw_ribbon(im: ImmediateMesh, route: PackedVector3Array) -> void:

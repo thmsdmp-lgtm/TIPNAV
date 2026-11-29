@@ -3,7 +3,7 @@ extends Node3D
 @export var camera3d: Camera3D
 @export var input_area: Control ## Camera only reacts to input that lands on this control
 @export var smoothing: float = 20.0
-@export var focus: bool = false ## false = freecam, true = follow the capsule
+@export var follow_capsule: bool = false ## false = freecam, true = follow the capsule
 
 @export_group("Rotation")
 @export var rotate_speed: float = 0.15 ## degrees per pixel of one-finger drag
@@ -20,7 +20,12 @@ extends Node3D
 @export var zoom_smoothing: float = 12.0
 @export var wheel_zoom_step: float = 1.1 ## desktop testing
 
+@export_group("Focus")
+@export var focus_smoothing: float = 5.0 ## higher = reaches the focus position faster
+@export var focus_orbit_speed: float = 15.0 ## degrees per second, negative = other direction
+
 const MOUSE_IGNORE_AFTER_TOUCH_MS := 500
+const FOCUS_ARRIVE_DISTANCE := 0.01
 
 var _pending_rotate: Vector2 = Vector2.ZERO  # pixels still to be applied
 var _pending_pan: Vector2 = Vector2.ZERO     # pixels still to be applied
@@ -35,6 +40,10 @@ var _last_touch_msec: int = -100000
 var _camera_dir: Vector3 = Vector3.BACK
 var _distance: float = 10.0
 var _target_distance: float = 10.0
+
+var _focus_target: Vector3 = Vector3.ZERO    # global position
+var _focus_travelling: bool = false          # true while moving towards the target
+var _focus_orbiting: bool = false            # true until the user gives any input
 
 
 func _ready() -> void:
@@ -72,6 +81,35 @@ func _reset_touch_state() -> void:
 	_pending_pan = Vector2.ZERO
 
 
+# --- Focus ------------------------------------------------------------------
+
+## Glides the pivot to target_position (global) while orbiting around it.
+## The orbit continues until the user touches, clicks, scrolls or pinches.
+func focus(target_position: Vector3) -> void:
+	_focus_target = target_position
+	_focus_travelling = true
+	_focus_orbiting = true
+	follow_capsule = false  # following would override the focus position
+	# Drop leftover glide from earlier input.
+	_pending_rotate = Vector2.ZERO
+	_pending_pan = Vector2.ZERO
+
+func stop_focus_orbit() -> void:
+	_focus_orbiting = false
+
+func _update_focus(delta: float) -> void:
+	if _focus_travelling:
+		var t := 1.0 - exp(-focus_smoothing * delta)
+		global_position = global_position.lerp(_focus_target, t)
+		if global_position.distance_to(_focus_target) <= FOCUS_ARRIVE_DISTANCE:
+			global_position = _focus_target
+			_focus_travelling = false
+
+	if _focus_orbiting:
+		# Yawing the pivot swings the child camera around it.
+		rotation_degrees.y = wrapf(rotation_degrees.y + focus_orbit_speed * delta, -180.0, 180.0)
+
+
 # --- Input ------------------------------------------------------------------
 
 func _on_input_area_gui_input(event: InputEvent) -> void:
@@ -80,6 +118,7 @@ func _on_input_area_gui_input(event: InputEvent) -> void:
 		var was_two_fingers := _touches.size() >= 2
 
 		if event.pressed:
+			stop_focus_orbit()
 			_touches[event.index] = event.position
 			if _touches.size() == 1:
 				_single_touch_start_msec = Time.get_ticks_msec()
@@ -101,6 +140,7 @@ func _on_input_area_gui_input(event: InputEvent) -> void:
 		_update_two_finger_baseline()
 
 	elif event is InputEventScreenDrag:
+		stop_focus_orbit()
 		_last_touch_msec = Time.get_ticks_msec()
 		_touches[event.index] = event.position
 
@@ -112,9 +152,13 @@ func _on_input_area_gui_input(event: InputEvent) -> void:
 				_pending_rotate += event.relative  # one finger = rotate
 
 	elif event is InputEventMagnifyGesture:  # trackpad pinch
+		stop_focus_orbit()
 		_zoom_by_factor(event.factor)
 
 	elif event is InputEventMouseButton and event.pressed:
+		# Emulated mouse events are ignored here; real touches are handled above.
+		if event.device != InputEvent.DEVICE_ID_EMULATION:
+			stop_focus_orbit()
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			_zoom_by_factor(wheel_zoom_step)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
@@ -130,9 +174,12 @@ func _on_input_area_gui_input(event: InputEvent) -> void:
 			return
 		if Time.get_ticks_msec() - _last_touch_msec < MOUSE_IGNORE_AFTER_TOUCH_MS:
 			return
+		# Merely hovering the mouse doesn't count as input, dragging does.
 		if event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			stop_focus_orbit()
 			_pending_rotate += event.relative
 		elif event.button_mask & (MOUSE_BUTTON_MASK_RIGHT | MOUSE_BUTTON_MASK_MIDDLE):
+			stop_focus_orbit()
 			_pending_pan += event.relative
 
 
@@ -191,9 +238,11 @@ func _process(delta: float) -> void:
 	var pan_step := _pending_pan * t
 	_pending_pan -= pan_step
 
-	if focus and is_instance_valid(%capsule):
+	if follow_capsule and is_instance_valid(%capsule):
 		position = %capsule.position
 	elif pan_step != Vector2.ZERO:
+		_focus_travelling = false  # panning takes over from the focus movement
+
 		var right := camera3d.global_basis.x
 		var forward := -camera3d.global_basis.z
 		right.y = 0.0
@@ -206,6 +255,7 @@ func _process(delta: float) -> void:
 		var movement := right * -pan_step.x + forward * pan_step.y
 		position += movement * world_per_pixel
 
+	_update_focus(delta)
 	_update_zoom(delta)
 
 

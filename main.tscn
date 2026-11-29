@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://cfkb8y1mpcos2"]
 
 [ext_resource type="Script" uid="uid://buj6tdse231kp" path="res://main.gd" id="1_4k2k6"]
-[ext_resource type="Script" uid="uid://bir17mxnm3pf7" path="res://scripts/interface/tab_manager.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bir17mxnm3pf7" path="res://scripts/interface/tab.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://yd4dt6u2ilfe" path="res://scripts/camera_controller.gd" id="3_lquwl"]
 [ext_resource type="Script" uid="uid://byhbxww5jolbj" path="res://scripts/temp_scripts/capsule_manager.gd" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://dxflixejd2s5" path="res://scripts/interface/suggested_places.gd" id="4_272bh"]
-[ext_resource type="Script" uid="uid://qj8j44mahear" path="res://scripts/interface/search_manager.gd" id="4_search"]
+[ext_resource type="Script" uid="uid://qj8j44mahear" path="res://scripts/interface/search.gd" id="4_search"]
 [ext_resource type="PackedScene" uid="uid://b772vkmoi7qp4" path="res://scenes/category_card_1.tscn" id="5_0odxb"]
 [ext_resource type="Shader" uid="uid://b42drvettre55" path="res://shaders/material.gdshader" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://sad1126wu8f0" path="res://assets/icons/search-svgrepo-com.svg" id="6_a6jrf"]
@@ -1279,13 +1279,13 @@ grow_vertical = 2
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="Interface/tab_container/home/bg/map_card/3d_map/SubViewportContainer" unique_id=2306161]
+own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 size = Vector2i(578, 245)
 render_target_update_mode = 4
 
 [node name="World" type="Node3D" parent="Interface/tab_container/home/bg/map_card/3d_map/SubViewportContainer/SubViewport" unique_id=159005332]
-visible = false
 
 [node name="campus" type="Node3D" parent="Interface/tab_container/home/bg/map_card/3d_map/SubViewportContainer/SubViewport/World" unique_id=2117822884]
 
@@ -1393,6 +1393,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.769985, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 0.88294756, 0.46947157, 0, -0.46947157, 0.88294756, 0, 50.33782, 101.445435)
 fov = 30.0
 size = 70.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Interface/tab_container/home/bg/map_card/3d_map/SubViewportContainer/SubViewport" unique_id=1077099760]
+environment = SubResource("Environment_7mycd")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Interface/tab_container/home/bg/map_card/3d_map/SubViewportContainer/SubViewport" unique_id=2141356188]
+transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+light_energy = 0.8
+shadow_enabled = true
+directional_shadow_mode = 0
 
 [node name="button" type="Button" parent="Interface/tab_container/home/bg/map_card" unique_id=881719055]
 layout_mode = 1
@@ -1792,7 +1801,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="place_info" type="ScrollContainer" parent="Interface" unique_id=1753211306 node_paths=PackedStringArray("service_container", "image_manager", "image_container", "back_button", "title", "subtitle", "category", "location", "hours", "about")]
+[node name="place_info" type="ScrollContainer" parent="Interface" unique_id=1753211306 node_paths=PackedStringArray("service_container", "image_manager", "image_container", "back_button", "direction_button", "title", "subtitle", "category", "location", "hours", "about")]
 unique_name_in_owner = true
 clip_contents = false
 anchors_preset = -1
@@ -1804,12 +1813,12 @@ grow_vertical = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 script = ExtResource("10_4c57u")
-open_position = 0.0
 service_card = ExtResource("14_d13ii")
 service_container = NodePath("bg/services")
 image_manager = NodePath("bg/images")
 image_container = NodePath("bg/images/ScrollContainer/HBoxContainer")
 back_button = NodePath("bg/back/button")
+direction_button = NodePath("bg/direction_button")
 title = NodePath("bg/title")
 subtitle = NodePath("bg/subtitle")
 category = NodePath("bg/category")
@@ -1880,7 +1889,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="navigate_button" type="Button" parent="Interface/place_info/bg" unique_id=265295045]
+[node name="direction_button" type="Button" parent="Interface/place_info/bg" unique_id=265295045]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0625
@@ -2194,7 +2203,7 @@ expand_mode = 1
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="directions" type="Control" parent="Interface" unique_id=2117961132]
+[node name="direction" type="Control" parent="Interface" unique_id=2117961132 node_paths=PackedStringArray("track_button", "target_label")]
 unique_name_in_owner = true
 layout_mode = 3
 anchor_top = 1.0
@@ -2202,10 +2211,12 @@ anchor_right = 1.0
 anchor_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
+mouse_filter = 2
 script = ExtResource("26_xuqvo")
+track_button = NodePath("button")
+target_label = NodePath("locations/VBoxContainer/target/label")
 
-[node name="bg" type="Panel" parent="Interface/directions" unique_id=1257900447]
+[node name="bg" type="Panel" parent="Interface/direction" unique_id=1257900447]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.54875
@@ -2213,10 +2224,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_a6jrf")
 
-[node name="locations" type="Panel" parent="Interface/directions" unique_id=1188266132]
+[node name="locations" type="Panel" parent="Interface/direction" unique_id=1188266132]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0875
@@ -2225,35 +2236,37 @@ anchor_right = 0.91137475
 anchor_bottom = 0.865
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_kq58d")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Interface/directions/locations" unique_id=1817381282]
+[node name="VBoxContainer" type="VBoxContainer" parent="Interface/direction/locations" unique_id=1817381282]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/separation = -5
 
-[node name="current" type="Panel" parent="Interface/directions/locations/VBoxContainer" unique_id=1775221530]
+[node name="current" type="Panel" parent="Interface/direction/locations/VBoxContainer" unique_id=1775221530]
 layout_mode = 2
 size_flags_vertical = 3
-mouse_filter = 1
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_seu75")
 
-[node name="TextureRect" type="TextureRect" parent="Interface/directions/locations/VBoxContainer/current" unique_id=114332575]
+[node name="TextureRect" type="TextureRect" parent="Interface/direction/locations/VBoxContainer/current" unique_id=114332575]
 layout_mode = 0
 anchor_left = 0.081947565
 anchor_top = 0.23214285
 anchor_right = 0.2246034
 anchor_bottom = 0.735684
+mouse_filter = 2
 texture = ExtResource("27_qsp4k")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="label" type="Label" parent="Interface/directions/locations/VBoxContainer/current" unique_id=1767246403]
+[node name="label" type="Label" parent="Interface/direction/locations/VBoxContainer/current" unique_id=1767246403]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.25058162
@@ -2262,7 +2275,6 @@ anchor_right = 0.9622174
 anchor_bottom = 10.178572
 offset_top = -1600.0
 offset_bottom = -1600.0
-mouse_filter = 1
 theme_override_colors/font_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
 theme_override_fonts/font = ExtResource("15_cegan")
 theme_override_font_sizes/font_size = 45
@@ -2276,24 +2288,25 @@ min_font_size = 20
 max_font_size = 100
 metadata/_custom_type_script = "uid://d11kfgsd6jgt"
 
-[node name="target" type="Panel" parent="Interface/directions/locations/VBoxContainer" unique_id=118230566]
+[node name="target" type="Panel" parent="Interface/direction/locations/VBoxContainer" unique_id=118230566]
 layout_mode = 2
 size_flags_vertical = 3
-mouse_filter = 1
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_seu75")
 
-[node name="TextureRect" type="TextureRect" parent="Interface/directions/locations/VBoxContainer/target" unique_id=507242613]
+[node name="TextureRect" type="TextureRect" parent="Interface/direction/locations/VBoxContainer/target" unique_id=507242613]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.081947565
 anchor_top = 0.26627198
 anchor_right = 0.2246034
 anchor_bottom = 0.7698131
+mouse_filter = 2
 texture = ExtResource("15_82xsv")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="label" type="Label" parent="Interface/directions/locations/VBoxContainer/target" unique_id=420127979]
+[node name="label" type="Label" parent="Interface/direction/locations/VBoxContainer/target" unique_id=420127979]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.25058162
@@ -2302,7 +2315,6 @@ anchor_right = 0.96053106
 anchor_bottom = 10.1617
 offset_top = -1600.0
 offset_bottom = -1600.0
-mouse_filter = 1
 theme_override_colors/font_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
 theme_override_fonts/font = ExtResource("15_cegan")
 theme_override_font_sizes/font_size = 45
@@ -2316,7 +2328,7 @@ min_font_size = 20
 max_font_size = 100
 metadata/_custom_type_script = "uid://d11kfgsd6jgt"
 
-[node name="button" type="Button" parent="Interface/directions" unique_id=4308432]
+[node name="button" type="Button" parent="Interface/direction" unique_id=4308432]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0875
@@ -2325,13 +2337,12 @@ anchor_right = 0.91137475
 anchor_bottom = 0.963125
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
 theme_override_styles/normal = SubResource("StyleBoxFlat_htxhm")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_htxhm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_htxhm")
 theme_override_styles/focus = SubResource("StyleBoxFlat_htxhm")
 
-[node name="label" type="Label" parent="Interface/directions/button" unique_id=1254156347]
+[node name="label" type="Label" parent="Interface/direction/button" unique_id=1254156347]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.22085892
@@ -2340,7 +2351,6 @@ anchor_right = 0.77914107
 anchor_bottom = 0.7791411
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
 theme_override_colors/font_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
 theme_override_fonts/font = ExtResource("14_yaehf")
 theme_override_font_sizes/font_size = 49
@@ -2355,7 +2365,7 @@ min_font_size = 20
 max_font_size = 100
 metadata/_custom_type_script = "uid://d11kfgsd6jgt"
 
-[node name="title" type="Label" parent="Interface/directions" unique_id=1481445895]
+[node name="title" type="Label" parent="Interface/direction" unique_id=1481445895]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0875
@@ -2364,7 +2374,6 @@ anchor_right = 0.6027778
 anchor_bottom = 1.627
 offset_top = -1600.0
 offset_bottom = -1600.0
-mouse_filter = 1
 theme_override_colors/font_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
 theme_override_fonts/font = ExtResource("15_cegan")
 theme_override_font_sizes/font_size = 60
@@ -2378,7 +2387,7 @@ min_font_size = 20
 max_font_size = 100
 metadata/_custom_type_script = "uid://d11kfgsd6jgt"
 
-[node name="back" type="AspectRatioContainer" parent="Interface/directions" unique_id=576575698]
+[node name="back" type="AspectRatioContainer" parent="Interface/direction" unique_id=576575698]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.7875
@@ -2387,18 +2396,16 @@ anchor_right = 0.9351608
 anchor_bottom = 0.6318625
 offset_bottom = -1.5258789e-05
 mouse_filter = 2
-metadata/_edit_use_anchors_ = true
 
-[node name="Ellipse" type="Button" parent="Interface/directions/back" unique_id=275607582]
+[node name="Ellipse" type="Button" parent="Interface/direction/back" unique_id=275607582]
 layout_mode = 2
-mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_jq2sk")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4k2k6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_0rl1p")
 theme_override_styles/focus = SubResource("StyleBoxFlat_ok6jj")
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="Interface/directions/back/Ellipse" unique_id=24227417]
+[node name="TextureRect" type="TextureRect" parent="Interface/direction/back/Ellipse" unique_id=24227417]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.27901885

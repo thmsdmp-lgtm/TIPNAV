@@ -110,11 +110,11 @@ func toggle_info_vis(mode:bool):
 			tween.play()
 			visible = true
 
-func open_info(name:String):
+func open_info(place_name:String):
 	if %direction.visible:
 		%direction.close()
 	
-	if fill_info(name):
+	if fill_info(place_name):
 		toggle_info_vis(true)
 
 

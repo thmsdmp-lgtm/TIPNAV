@@ -2203,7 +2203,7 @@ expand_mode = 1
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="direction" type="Control" parent="Interface" unique_id=2117961132 node_paths=PackedStringArray("track_button", "target_label")]
+[node name="direction" type="Control" parent="Interface" unique_id=2117961132 node_paths=PackedStringArray("back_button", "track_button", "target_label")]
 unique_name_in_owner = true
 layout_mode = 3
 anchor_top = 1.0
@@ -2213,6 +2213,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("26_xuqvo")
+back_button = NodePath("back/Ellipse")
 track_button = NodePath("button")
 target_label = NodePath("locations/VBoxContainer/target/label")
 

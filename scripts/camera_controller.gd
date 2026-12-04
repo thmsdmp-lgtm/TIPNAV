@@ -41,6 +41,7 @@ var _camera_dir: Vector3 = Vector3.BACK
 var _distance: float = 10.0
 var _target_distance: float = 10.0
 
+var _focus_path
 var _focus_target: Vector3 = Vector3.ZERO    # global position
 var _focus_travelling: bool = false          # true while moving towards the target
 var _focus_orbiting: bool = false            # true until the user gives any input
@@ -85,10 +86,11 @@ func _reset_touch_state() -> void:
 
 ## Glides the pivot to target_position (global) while orbiting around it.
 ## The orbit continues until the user touches, clicks, scrolls or pinches.
-func focus(target_position: Vector3) -> void:
+func focus(target_position: Vector3,orbit:bool,focus_path:bool) -> void:
 	_focus_target = target_position
 	_focus_travelling = true
-	_focus_orbiting = true
+	_focus_orbiting = orbit
+	_focus_path = focus_path
 	follow_capsule = false  # following would override the focus position
 	# Drop leftover glide from earlier input.
 	_pending_rotate = Vector2.ZERO
@@ -96,6 +98,7 @@ func focus(target_position: Vector3) -> void:
 
 func stop_focus_orbit() -> void:
 	_focus_orbiting = false
+	_focus_path = false
 
 func _update_focus(delta: float) -> void:
 	if _focus_travelling:
@@ -104,11 +107,15 @@ func _update_focus(delta: float) -> void:
 		if global_position.distance_to(_focus_target) <= FOCUS_ARRIVE_DISTANCE:
 			global_position = _focus_target
 			_focus_travelling = false
-
-	if _focus_orbiting:
+	
+	if _focus_path:
+		var yaw: float = %capsule.get_y_to_path()
+		if not is_nan(yaw):
+			var rot_t := 1.0 - exp(-focus_smoothing * delta)
+			rotation.y = lerp_angle(rotation.y, yaw, rot_t)
+	elif _focus_orbiting:
 		# Yawing the pivot swings the child camera around it.
 		rotation_degrees.y = wrapf(rotation_degrees.y + focus_orbit_speed * delta, -180.0, 180.0)
-
 
 # --- Input ------------------------------------------------------------------
 

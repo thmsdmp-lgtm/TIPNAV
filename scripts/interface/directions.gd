@@ -3,6 +3,7 @@
 extends Control
 
 # assets
+@export var back_button:Button
 @export var track_button:Button 
 @export var target_label:Label
 
@@ -14,11 +15,12 @@ func _ready() -> void:
 	if (not track_button
 	or not target_label): return
 	
+	back_button.pressed.connect(close)
 	track_button.pressed.connect(on_track)
 
 # fill info
-func fill_info(name:String):
-	target_label.text = name
+func fill_info(place_name:String):
+	target_label.text = place_name
 
 func enable(place_name):
 		# tween
@@ -30,10 +32,11 @@ func enable(place_name):
 		# transition camera
 		var mesh = PlaceManager.get_mesh(place_name)
 		if not mesh: return
-		%camera.focus(mesh.position)
+		%camera.focus(mesh.position,true,false)
 
 func close():
 	%camera.stop_focus_orbit()
+	PathManager.remove_path()
 	tween = create_tween()
 	tween.tween_property(self, "position", Vector2(0,get_viewport().get_visible_rect().size.y), 0.2).set_trans(Tween.TRANS_EXPO)
 	tween.play()
@@ -72,3 +75,11 @@ func on_track():
 		var place = PlaceManager.get_data(target_label.text)
 		if not place: return
 		target = place
+		var mesh = PlaceManager.get_mesh(target.name)
+		if not mesh: return
+		
+		# create path
+		PathManager.set_path(mesh.position)
+		
+		# focus cam on user
+		%camera.focus(%capsule.position,false,true)

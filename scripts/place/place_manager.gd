@@ -18,18 +18,18 @@ func get_random_place():
 	return data[randi_range(0,data.size() - 1)]
 
 # get place data from name
-func get_data(name:String):
-	if name == null: return
+func get_data(place_name:String):
+	if place_name == null: return
 	
 	for place in data:
-		if place.name == name:
+		if place.place_name == place_name:
 			return place
 
 # search and return a mesh with
 # the same name of the place
-func get_mesh(name:String):
+func get_mesh(place_name:String):
 	for mesh in get_tree().get_nodes_in_group("Mesh"):
-		if mesh is MeshInstance3D and mesh.name.to_lower() == name.to_lower():
+		if mesh is MeshInstance3D and mesh.place_name.to_lower() == place_name.to_lower():
 			return mesh
 
 # returns every place whose name contains the query (case-insensitive)

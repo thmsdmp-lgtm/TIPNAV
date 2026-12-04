@@ -12,4 +12,4 @@ func _ready() -> void:
 # rotate model
 func _process(delta: float) -> void:
 	if not camera_pivot: return
-	camera_pivot.rotation.y += .004
+	camera_pivot.rotation.y = lerp_angle(camera_pivot.rotation.y,camera_pivot.rotation.y + deg_to_rad(90) * delta,0.2)

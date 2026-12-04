@@ -34,16 +34,16 @@ func update_search(text: String) -> void:
 	var results := PlaceManager.search(text)
 	for place in results:
 		var c = card.instantiate()
-		var card
-		if c.has_node("card"): card = c.get_node("card")
-		card.name = place.get("name","")
+		var card_node
+		if c.has_node("card"): card_node = c.get_node("card")
+		card_node.name = place.get("name","")
 		card_container.add_child(c)
 		
 		# fill in contents (skip any node the card doesn't have)
-		var title = card.get_node_or_null("title")
+		var title = card_node.get_node_or_null("title")
 		if title: title.text = place.get("name", "")
 		
-		var subtitle = card.get_node_or_null("subtitle")
+		var subtitle = card_node.get_node_or_null("subtitle")
 		if subtitle: subtitle.text = place.get("subtitle", "")
 
 # toogle the search page

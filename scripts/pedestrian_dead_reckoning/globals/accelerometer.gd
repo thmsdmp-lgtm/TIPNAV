@@ -66,7 +66,7 @@ func _process(_delta: float):
 	if raw_magn_buffer.size() == window_size and OS.has_feature("web"):
 		
 		# smooth magn using sg filter
-		var data = JSON.stringify(raw_magn_buffer)
+		var raw = JSON.stringify(raw_magn_buffer)
 		var result = JSON.parse_string(JavaScriptBridge.eval("""
 		JSON.stringify(
 			window.savitzkyGolay(
@@ -79,7 +79,7 @@ func _process(_delta: float):
 				}
 			)
 		)
-		""" % [data,window_size,polynomial]))
+		""" % [raw,window_size,polynomial]))
 		
 		# assign result to variable
 		data_magn_smooth = result[0]

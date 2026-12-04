@@ -3,7 +3,7 @@ extends Node
 
 # settings
 var smoothing_weight:float = 0.2
-var lerp_weight:int = 0.2
+var lerp_weight:float = 0.2
 
 # variabless
 var data_timestamp:float
@@ -12,7 +12,7 @@ var data_magn:float
 var data_magn_lerped:float
 var data_magn_smooth:float
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	data = Input.get_gyroscope()
 	data_timestamp = Time.get_ticks_msec()
 	data_magn = data.length()

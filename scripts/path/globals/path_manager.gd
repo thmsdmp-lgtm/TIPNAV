@@ -5,6 +5,7 @@ const CORNER_STEPS := 8
 
 var batch_size: int = 500
 var points: PackedVector3Array = []
+var _route: PackedVector3Array = []
 var initialized: bool = false
 
 # path settings (set current_node and path_material from your scene)
@@ -16,7 +17,7 @@ var corner_radius := 0.8
 
 var _path_mesh: MeshInstance3D
 var _target := Vector3.ZERO
-var _has_target := false
+var active := false
 var _last_state := []
 
 func _ready() -> void:
@@ -25,20 +26,45 @@ func _ready() -> void:
 	add_child(_path_mesh)
 
 func _process(_delta: float) -> void:
-	if _has_target:
+	if active:
 		_update_path()
 
 # show a path from current_node to a global position
 func set_path(target: Vector3) -> void:
 	_target = target
-	_has_target = true
+	active = true
 	_last_state = []
+	_route = PackedVector3Array()
 
-# hide the path
 func remove_path() -> void:
-	_has_target = false
+	active = false
 	_last_state = []
+	_route = PackedVector3Array()
 	(_path_mesh.mesh as ImmediateMesh).clear_surfaces()
+
+func get_point_ahead(from: Vector3, lookahead: float) -> Vector3:
+	if _route.size() < 2: return from
+	
+	# find where we are on the route
+	var current := _route[0]
+	var next_i := 1
+	var best := INF
+	for i in _route.size() - 1:
+		var p := Geometry3D.get_closest_point_to_segment(from, _route[i], _route[i + 1])
+		var d := from.distance_squared_to(p)
+		if d < best:
+			best = d
+			current = p
+			next_i = i + 1
+	
+	# walk forward along the route
+	for i in range(next_i, _route.size()):
+		var seg := current.distance_to(_route[i])
+		if seg >= lookahead:
+			return current.move_toward(_route[i], lookahead)
+		lookahead -= seg
+		current = _route[i]
+	return current
 
 # get closest
 func get_closest_point(pos: Vector3, search_radius: float = 5.0) -> Vector3:
@@ -123,7 +149,8 @@ func _update_path() -> void:
 	_last_state = state
 	
 	var route := NavigationServer3D.map_get_path(map, from, _target, true)
-	_draw_ribbon(im, _remove_duplicates(_round_corners(route)))
+	_route = _remove_duplicates(_round_corners(route))
+	_draw_ribbon(im, _route)
 
 func _draw_ribbon(im: ImmediateMesh, route: PackedVector3Array) -> void:
 	im.clear_surfaces()

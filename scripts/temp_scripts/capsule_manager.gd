@@ -16,6 +16,17 @@ func _ready() -> void:
 	# setup connections
 	PedestrianDeadReckoning.step_occured.connect(step_occured)
 
+# checks for closest point in path
+# then calculates Y rotation to face that path
+# returns radians
+func get_y_to_path() -> float:
+	if not PathManager.active: return NAN
+	
+	var dir: Vector3 = PathManager.get_point_ahead(global_position, 3.0) - global_position
+	if Vector2(dir.x, dir.z).length() < 0.1: return NAN  # no usable direction
+	
+	return atan2(-dir.x, -dir.z)
+
 # on step occured
 func step_occured(step: Dictionary) -> void:
 	var h := deg_to_rad(step.heading + north_offset_deg)

@@ -113,6 +113,8 @@ func toggle_info_vis(mode:bool):
 func open_info(place_name:String):
 	if %direction.visible:
 		%direction.close()
+	if %search.visible:
+		%search.close()
 	
 	if fill_info(place_name):
 		toggle_info_vis(true)
@@ -128,4 +130,8 @@ func _on_added(node: Node) -> void:
 	
 	if node.is_in_group("Place Cards") and node.has_node("info"):
 		var button: Button = node.get_node("info")
+		
+		# check if button already has a connected callable
+		if button.pressed.get_connections().size() > 0: return
+		
 		button.pressed.connect(Callable(self,"open_info").bind(node.name))

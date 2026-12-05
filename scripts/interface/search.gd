@@ -6,6 +6,7 @@ extends Panel
 @export var back:Button
 
 var line
+var card_callable
 
 # initialize
 func _ready() -> void:
@@ -45,36 +46,50 @@ func update_search(text: String) -> void:
 		
 		var subtitle = card_node.get_node_or_null("subtitle")
 		if subtitle: subtitle.text = place.get("subtitle", "")
+		
+		if card_callable:
+			var info = card_node.get_node_or_null("info")
+			if info and info is Button: info.pressed.connect(card_callable.bind(card_node))
 
 # toogle the search page
-var tween
-func toggle(mode:bool):
-	if %direction.visible:
-		%direction.close()
-	
+var tween: Tween
+
+func open(callable:Callable):
 	if tween:
-			tween.kill()
+		tween.kill()
 	
-	if mode != null:
-		if mode == true:
-			tween = create_tween()
-			tween.tween_property(self, "position", Vector2(0,0), 0.2).set_trans(Tween.TRANS_EXPO)
-			visible = true
-		else:
-			tween = create_tween()
-			tween.tween_property(self, "position", Vector2(0,get_viewport().get_visible_rect().size.y), 0.2).set_trans(Tween.TRANS_EXPO)
-		tween.play()
-		await tween.finished
-		if mode == false: visible = false
-	else:
+	# clear previous searches
+	update_search("")
+	
+	card_callable = callable
+	
+	visible = true
+	
+	tween = create_tween()
+	tween.tween_property(self, "position", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_EXPO)
+	
+	await tween.finished
+
+func close():
+	if tween:
+		tween.kill()
+	
+	card_callable = null
+	
+	tween = create_tween()
+	tween.tween_property(self, "position", Vector2(0, get_viewport().get_visible_rect().size.y), 0.2).set_trans(Tween.TRANS_EXPO)
+	
+	await tween.finished
+	
+	visible = false
+
+func toggle(mode: Variant = null, card_callback: Callable = Callable()):
+	if mode == null:
 		if position.y == 0:
-			tween = create_tween()
-			tween.tween_property(self, "position", Vector2(0,get_viewport().get_visible_rect().size.y), 0.2).set_trans(Tween.TRANS_EXPO)
-			tween.play()
-			await tween.finished
-			visible = false
+			await close()
 		else:
-			tween = create_tween()
-			tween.tween_property(self, "position", Vector2(0,0), 0.2).set_trans(Tween.TRANS_EXPO)
-			tween.play()
-			visible = true
+			await open(card_callback)
+	elif mode:
+		await open(card_callback)
+	else:
+		await close()

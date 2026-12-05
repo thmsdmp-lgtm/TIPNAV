@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://dxflixejd2s5" path="res://scripts/interface/suggested_places.gd" id="4_272bh"]
 [ext_resource type="Script" uid="uid://qj8j44mahear" path="res://scripts/interface/search.gd" id="4_search"]
 [ext_resource type="PackedScene" uid="uid://b772vkmoi7qp4" path="res://scenes/category_card_1.tscn" id="5_0odxb"]
-[ext_resource type="Shader" uid="uid://b42drvettre55" path="res://shaders/material.gdshader" id="5_7mycd"]
+[ext_resource type="Shader" uid="uid://b42drvettre55" path="res://assets/shaders/material.gdshader" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://sad1126wu8f0" path="res://assets/icons/search-svgrepo-com.svg" id="6_a6jrf"]
 [ext_resource type="Script" uid="uid://d11kfgsd6jgt" path="res://addons/AutoSizeText/ui/AutoSizeLabel.gd" id="7_4c57u"]
 [ext_resource type="Script" uid="uid://f0upj110hg57" path="res://scripts/interface/map_card.gd" id="7_qsp4k"]
@@ -33,6 +33,7 @@
 [ext_resource type="Script" uid="uid://dn35m7364mtof" path="res://scripts/interface/directions.gd" id="26_xuqvo"]
 [ext_resource type="Texture2D" uid="uid://bpob66g04rvpf" path="res://assets/icons/gps-svgrepo-com.svg" id="27_qsp4k"]
 [ext_resource type="Shader" uid="uid://ctn74d7ln6wae" path="res://assets/shaders/location.gdshader" id="31_0rl1p"]
+[ext_resource type="Script" uid="uid://bnaosc552evuy" path="res://addons/AutoSizeText/ui/AutoSizeButton.gd" id="31_ok6jj"]
 [ext_resource type="Script" uid="uid://cy7u61up71urm" path="res://scripts/navigation/region.gd" id="36_ok6jj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1bvp3"]
@@ -731,29 +732,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_wfet1")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xuqvo"]
-bg_color = Color(0.96862745, 0.972549, 0.99215686, 1)
-border_width_top = 10
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a77ed"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fkt0i"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hflkp"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
-bg_color = Color(0.96862745, 0.84705883, 0.47843137, 1)
-corner_radius_top_left = 70
-corner_radius_top_right = 70
-corner_radius_bottom_right = 70
-corner_radius_bottom_left = 70
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qsp4k"]
-corner_radius_top_left = 60
-corner_radius_top_right = 60
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryguw"]
 bg_color = Color(0.96862745, 0.972549, 0.99215686, 1)
 border_width_top = 10
@@ -809,6 +787,13 @@ corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 shadow_color = Color(0, 0, 0, 0.05882353)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+bg_color = Color(0.96862745, 0.84705883, 0.47843137, 1)
+corner_radius_top_left = 70
+corner_radius_top_right = 70
+corner_radius_bottom_right = 70
+corner_radius_bottom_left = 70
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a6jrf"]
 bg_color = Color(0.96862745, 0.972549, 0.99215686, 1)
 border_width_top = 10
@@ -836,6 +821,8 @@ corner_radius_top_left = 70
 corner_radius_top_right = 70
 corner_radius_bottom_right = 70
 corner_radius_bottom_left = 70
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_facbu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_htxhm"]
 bg_color = Color(0.96862745, 0.84705883, 0.47843137, 1)
@@ -871,6 +858,22 @@ corner_radius_top_left = 70
 corner_radius_top_right = 70
 corner_radius_bottom_right = 70
 corner_radius_bottom_left = 70
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xuqvo"]
+bg_color = Color(0.96862745, 0.972549, 0.99215686, 1)
+border_width_top = 10
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a77ed"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fkt0i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hflkp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qsp4k"]
+corner_radius_top_left = 60
+corner_radius_top_right = 60
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ok6jj"]
 geometry_source_geometry_mode = 1
@@ -1612,7 +1615,6 @@ text_overrun_behavior = 3
 script = ExtResource("7_4c57u")
 max_font_size = 40
 metadata/_custom_type_script = "uid://d11kfgsd6jgt"
-metadata/_edit_use_anchors_ = true
 
 [node name="map" type="Button" parent="Interface/tab_bar" unique_id=1157420633 groups=["Tab Buttons"]]
 layout_mode = 1
@@ -1643,7 +1645,6 @@ text_overrun_behavior = 3
 script = ExtResource("7_4c57u")
 max_font_size = 40
 metadata/_custom_type_script = "uid://d11kfgsd6jgt"
-metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="Interface/tab_bar/map" unique_id=1364733735]
 layout_mode = 1
@@ -1686,7 +1687,6 @@ text_overrun_behavior = 3
 script = ExtResource("7_4c57u")
 max_font_size = 40
 metadata/_custom_type_script = "uid://d11kfgsd6jgt"
-metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="Interface/tab_bar/categories" unique_id=1972762893]
 layout_mode = 1
@@ -1699,107 +1699,6 @@ texture = ExtResource("13_xuqvo")
 expand_mode = 1
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
-
-[node name="search" type="Panel" parent="Interface" unique_id=1609497967 node_paths=PackedStringArray("card_container", "back")]
-anchors_preset = -1
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 2.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_xuqvo")
-script = ExtResource("4_search")
-card = ExtResource("10_ycdy4")
-card_container = NodePath("VBoxContainer/VBoxContainer")
-back = NodePath("back/button")
-metadata/_edit_use_anchors_ = true
-
-[node name="bar" type="Panel" parent="Interface/search" unique_id=398937556]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.2611111
-anchor_top = 0.041875
-anchor_right = 0.9393519
-anchor_bottom = 0.107262686
-mouse_filter = 2
-theme = ExtResource("10_kq58d")
-metadata/_edit_use_anchors_ = true
-
-[node name="line" type="LineEdit" parent="Interface/search/bar" unique_id=1750655725]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 12.813843
-offset_right = -23.333374
-offset_bottom = -13.6203
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxEmpty_a77ed")
-theme_override_styles/read_only = SubResource("StyleBoxEmpty_fkt0i")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_hflkp")
-placeholder_text = "Search Buildings, Offices, Facilities.."
-script = ExtResource("10_efxa6")
-min_size = 10
-max_size = 40
-metadata/_custom_type_script = "uid://cs3okxqop883t"
-
-[node name="back" type="AspectRatioContainer" parent="Interface/search" unique_id=1060644170]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.056944445
-anchor_top = 0.043125
-anchor_right = 0.22361112
-anchor_bottom = 0.11242381
-grow_horizontal = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="button" type="Button" parent="Interface/search/back" unique_id=1354946521]
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_h2yge")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h2yge")
-theme_override_styles/focus = SubResource("StyleBoxFlat_h2yge")
-
-[node name="TextureRect" type="TextureRect" parent="Interface/search/back/button" unique_id=589338482]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.23893803
-anchor_top = 0.24528302
-anchor_right = 0.7295041
-anchor_bottom = 0.7358491
-grow_horizontal = 2
-grow_vertical = 2
-rotation = -1.5707964
-pivot_offset_ratio = Vector2(0.5, 0.5)
-texture = ExtResource("19_ryguw")
-expand_mode = 1
-stretch_mode = 5
-metadata/_edit_use_anchors_ = true
-
-[node name="VBoxContainer" type="ScrollContainer" parent="Interface/search" unique_id=1460665536]
-clip_children = 1
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.1432488
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_qsp4k")
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 3
-metadata/_edit_use_anchors_ = true
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Interface/search/VBoxContainer" unique_id=230057339]
-custom_minimum_size = Vector2(0, 2000)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
 
 [node name="place_info" type="ScrollContainer" parent="Interface" unique_id=1753211306 node_paths=PackedStringArray("service_container", "image_manager", "image_container", "back_button", "direction_button", "title", "subtitle", "category", "location", "hours", "about")]
 unique_name_in_owner = true
@@ -1856,7 +1755,6 @@ script = ExtResource("7_4c57u")
 min_font_size = 10
 max_font_size = 20
 metadata/_custom_type_script = "uid://d11kfgsd6jgt"
-metadata/_edit_use_anchors_ = true
 
 [node name="images" type="Panel" parent="Interface/place_info/bg" unique_id=2091042687]
 clip_children = 1
@@ -2203,7 +2101,7 @@ expand_mode = 1
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="direction" type="Control" parent="Interface" unique_id=2117961132 node_paths=PackedStringArray("back_button", "track_button", "target_label")]
+[node name="direction" type="Control" parent="Interface" unique_id=2117961132 node_paths=PackedStringArray("back_button", "track_button", "target_button", "from_button")]
 unique_name_in_owner = true
 layout_mode = 3
 anchor_top = 1.0
@@ -2215,7 +2113,8 @@ mouse_filter = 2
 script = ExtResource("26_xuqvo")
 back_button = NodePath("back/Ellipse")
 track_button = NodePath("button")
-target_label = NodePath("locations/VBoxContainer/target/label")
+target_button = NodePath("locations/VBoxContainer/target/button")
+from_button = NodePath("locations/VBoxContainer/from/button")
 
 [node name="bg" type="Panel" parent="Interface/direction" unique_id=1257900447]
 layout_mode = 1
@@ -2250,13 +2149,13 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = -5
 
-[node name="current" type="Panel" parent="Interface/direction/locations/VBoxContainer" unique_id=1775221530]
+[node name="from" type="Panel" parent="Interface/direction/locations/VBoxContainer" unique_id=1775221530]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_seu75")
 
-[node name="TextureRect" type="TextureRect" parent="Interface/direction/locations/VBoxContainer/current" unique_id=114332575]
+[node name="TextureRect" type="TextureRect" parent="Interface/direction/locations/VBoxContainer/from" unique_id=114332575]
 layout_mode = 0
 anchor_left = 0.081947565
 anchor_top = 0.23214285
@@ -2267,7 +2166,7 @@ texture = ExtResource("27_qsp4k")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="label" type="Label" parent="Interface/direction/locations/VBoxContainer/current" unique_id=1767246403]
+[node name="button" type="Button" parent="Interface/direction/locations/VBoxContainer/from" unique_id=283863726]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.25058162
@@ -2275,19 +2174,25 @@ anchor_top = 9.8511915
 anchor_right = 0.9622174
 anchor_bottom = 10.178572
 offset_top = -1600.0
+offset_right = -6.5949097
 offset_bottom = -1600.0
 theme_override_colors/font_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
 theme_override_fonts/font = ExtResource("15_cegan")
-theme_override_font_sizes/font_size = 45
-text = "My location"
-vertical_alignment = 1
+theme_override_font_sizes/font_size = 1
+theme_override_styles/normal = SubResource("StyleBoxEmpty_facbu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_facbu")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_facbu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_facbu")
+text = "Choose Location"
+alignment = 0
+text_overrun_behavior = 3
 autowrap_mode = 3
 clip_text = true
-text_overrun_behavior = 3
-script = ExtResource("7_4c57u")
+script = ExtResource("31_ok6jj")
+button_text = "Choose Location"
 min_font_size = 20
 max_font_size = 100
-metadata/_custom_type_script = "uid://d11kfgsd6jgt"
+metadata/_custom_type_script = "uid://bnaosc552evuy"
 
 [node name="target" type="Panel" parent="Interface/direction/locations/VBoxContainer" unique_id=118230566]
 layout_mode = 2
@@ -2307,7 +2212,7 @@ texture = ExtResource("15_82xsv")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="label" type="Label" parent="Interface/direction/locations/VBoxContainer/target" unique_id=420127979]
+[node name="button" type="Button" parent="Interface/direction/locations/VBoxContainer/target" unique_id=130987732]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.25058162
@@ -2318,16 +2223,20 @@ offset_top = -1600.0
 offset_bottom = -1600.0
 theme_override_colors/font_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
 theme_override_fonts/font = ExtResource("15_cegan")
-theme_override_font_sizes/font_size = 45
+theme_override_font_sizes/font_size = 1
+theme_override_styles/normal = SubResource("StyleBoxEmpty_facbu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_facbu")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_facbu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_facbu")
 text = "Target Destination"
-vertical_alignment = 1
+text_overrun_behavior = 3
 autowrap_mode = 3
 clip_text = true
-text_overrun_behavior = 3
-script = ExtResource("7_4c57u")
+script = ExtResource("31_ok6jj")
+button_text = "Target Location"
 min_font_size = 20
 max_font_size = 100
-metadata/_custom_type_script = "uid://d11kfgsd6jgt"
+metadata/_custom_type_script = "uid://bnaosc552evuy"
 
 [node name="button" type="Button" parent="Interface/direction" unique_id=4308432]
 layout_mode = 1
@@ -2345,16 +2254,16 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_htxhm")
 
 [node name="label" type="Label" parent="Interface/direction/button" unique_id=1254156347]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.22085892
-anchor_top = 0.2208589
-anchor_right = 0.77914107
-anchor_bottom = 0.7791411
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -7.5
+offset_bottom = 7.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
 theme_override_fonts/font = ExtResource("14_yaehf")
-theme_override_font_sizes/font_size = 49
+theme_override_font_sizes/font_size = 38
 text = "START"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -2362,8 +2271,6 @@ autowrap_mode = 3
 clip_text = true
 text_overrun_behavior = 3
 script = ExtResource("7_4c57u")
-min_font_size = 20
-max_font_size = 100
 metadata/_custom_type_script = "uid://d11kfgsd6jgt"
 
 [node name="title" type="Label" parent="Interface/direction" unique_id=1481445895]
@@ -2419,6 +2326,109 @@ texture = ExtResource("19_ryguw")
 expand_mode = 1
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
+
+[node name="search" type="Panel" parent="Interface" unique_id=1609497967 node_paths=PackedStringArray("card_container", "back")]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xuqvo")
+script = ExtResource("4_search")
+card = ExtResource("10_ycdy4")
+card_container = NodePath("VBoxContainer/VBoxContainer")
+back = NodePath("back/button")
+metadata/_edit_use_anchors_ = true
+
+[node name="bar" type="Panel" parent="Interface/search" unique_id=398937556]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2611111
+anchor_top = 0.041875
+anchor_right = 0.9393519
+anchor_bottom = 0.107262686
+mouse_filter = 2
+theme = ExtResource("10_kq58d")
+metadata/_edit_use_anchors_ = true
+
+[node name="line" type="LineEdit" parent="Interface/search/bar" unique_id=1750655725]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 12.813843
+offset_right = -23.333374
+offset_bottom = -13.6203
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxEmpty_a77ed")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_fkt0i")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hflkp")
+placeholder_text = "Search Buildings, Offices, Facilities.."
+script = ExtResource("10_efxa6")
+min_size = 10
+max_size = 40
+metadata/_custom_type_script = "uid://cs3okxqop883t"
+
+[node name="back" type="AspectRatioContainer" parent="Interface/search" unique_id=1060644170]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.056944445
+anchor_top = 0.043125
+anchor_right = 0.22361112
+anchor_bottom = 0.11242381
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="button" type="Button" parent="Interface/search/back" unique_id=1354946521]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/focus = SubResource("StyleBoxFlat_h2yge")
+
+[node name="TextureRect" type="TextureRect" parent="Interface/search/back/button" unique_id=589338482]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.23893803
+anchor_top = 0.24528302
+anchor_right = 0.7295041
+anchor_bottom = 0.7358491
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5707964
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("19_ryguw")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="ScrollContainer" parent="Interface/search" unique_id=1460665536]
+clip_children = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.1432488
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qsp4k")
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Interface/search/VBoxContainer" unique_id=230057339]
+custom_minimum_size = Vector2(0, 2000)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="World" type="Node3D" parent="." unique_id=2005778649]
 
